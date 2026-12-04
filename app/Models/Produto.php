@@ -14,14 +14,16 @@ class Produto extends Model
     protected $table = 'produtos';
 
     protected $fillable = [
-        'categoria_id',
-        'nome',
-        'slug',
-        'descricao',
-        'preco',
-        'stock',
-        'imagem',
-    ];
+    'nome',
+    'slug',
+    'descricao',
+    'preco',
+    'stock',
+    'tamanho',
+    'cor',
+    'imagem',
+    'categoria_id',
+];
 
     protected function casts(): array
     {
