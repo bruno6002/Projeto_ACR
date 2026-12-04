@@ -13,7 +13,7 @@
                 ← Voltar à loja
             </a>
             @auth
-                @if(auth()->user()->is_admin)
+                @if(auth()->user()->isAdmin())
                     <a href="{{ route('admin.produtos.edit', $produto) }}" class="px-3 py-1.5 rounded-md bg-gray-900 text-white text-sm font-medium hover:bg-gray-800">
                         Editar produto
                     </a>
@@ -26,7 +26,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
             <div class="bg-gray-200 flex items-center justify-center min-h-80">
                 <img
-                    src="{{ $produto->imagem ?: 'https://placehold.co/600x400?text=Sem+Imagem' }}"
+                    src="{{ $produto->imagem ? (str_starts_with($produto->imagem, 'http') ? $produto->imagem : asset('storage/' . $produto->imagem)) : 'https://placehold.co/600x400?text=Sem+Imagem' }}"
                     alt="{{ $produto->nome }}"
                     class="w-full h-full object-cover max-h-[28rem]"
                 >
