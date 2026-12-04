@@ -71,7 +71,7 @@
                     <div class="bg-white rounded-lg shadow-sm overflow-hidden flex flex-col justify-between">
                         <div>
                             @if($produto->imagem)
-                                <img src="{{ asset('storage/' . $produto->imagem) }}" alt="{{ $produto->nome }}" class="w-full h-56 object-cover">
+                               <img src="{{ str_starts_with($produto->imagem, 'http') ? $produto->imagem : asset('storage/' . $produto->imagem) }}" alt="{{ $produto->nome }}" class="w-full h-56 object-cover">
                             @else
                                 <div class="w-full h-56 bg-gray-200 flex items-center justify-center text-gray-500 text-sm">
                                     Sem imagem
