@@ -1,21 +1,22 @@
 <?php
 
-namespace App\Providers;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
-use Illuminate\Support\Facades\URL;
-use Illuminate\Support\ServiceProvider;
-
-class AppServiceProvider extends ServiceProvider
+return new class extends Migration
 {
-    public function register(): void
+    public function up(): void
     {
-        //
+        Schema::table('produtos', function (Blueprint $table) {
+            $table->string('imagem', 2000)->nullable()->change();
+        });
     }
 
-    public function boot(): void
+    public function down(): void
     {
-        if ($this->app->environment('production') || str_contains(request()->getHost(), 'onrender.com')) {
-            URL::forceScheme('https');
-        }
+        Schema::table('produtos', function (Blueprint $table) {
+            $table->string('imagem', 255)->nullable()->change();
+        });
     }
-}
+};

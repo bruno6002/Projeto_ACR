@@ -35,7 +35,7 @@ class ProdutoController extends Controller
             'cor' => ['required', 'string', 'max:50'],
             'stock' => ['required', 'integer', 'min:0'],
             'descricao' => ['required', 'string', 'max:1000'],
-            'imagem' => ['nullable', 'string', 'max:500'],
+            'imagem' => ['nullable', 'string', 'max:2000'],
             'categoria_id' => ['required', 'exists:categorias,id'],
         ]);
 
@@ -60,7 +60,7 @@ class ProdutoController extends Controller
             'cor' => ['required', 'string', 'max:50'],
             'stock' => ['required', 'integer', 'min:0'],
             'descricao' => ['required', 'string', 'max:1000'],
-            'imagem' => ['nullable', 'string', 'max:500'],
+            'imagem' => ['nullable', 'string', 'max:2000'],
             'categoria_id' => ['required', 'exists:categorias,id'],
         ]);
 
