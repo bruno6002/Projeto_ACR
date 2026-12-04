@@ -37,6 +37,6 @@ class LojaController extends Controller
     {
         $produto->load('categoria');
 
-        return view('loja.show', compact('produto'));
+        return view('produtos.show', compact('produto'));
     }
 }
